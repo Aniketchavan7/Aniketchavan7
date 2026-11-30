@@ -88,10 +88,22 @@ class Aniket:
 
 | repo | merged contribution |
 | :--- | :--- |
+| **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2105](https://github.com/tashfeenahmed/freellmapi/pull/2105) · reject unservable pinned model IDs on `/v1/messages` (#2090) |
+| **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2027](https://github.com/tashfeenahmed/freellmapi/pull/2027) · add round-robin key selection strategy to router (#2022) |
 | **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2026](https://github.com/tashfeenahmed/freellmapi/pull/2026) · increase model catalog size limit & add `CUSTOM_MODEL_CATALOG_MAX_MB` support |
 | **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2025](https://github.com/tashfeenahmed/freellmapi/pull/2025) · exempt custom relays from request-wide platform skip in fallback chain |
+| **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#19913](https://github.com/OpenHands/OpenHands/pull/19913) · align SHTTP server timeout unit between form and FastMCP (#19904) |
 | **[ogx-ai/ogx](https://github.com/ogx-ai/ogx)** | [#7044](https://github.com/ogx-ai/ogx/pull/7044) · map `content_filter` finish reason to `refusal` stop reason in the Anthropic translation layer |
 | **[NandhaKishorM/laya](https://github.com/NandhaKishorM/laya)** | [#1515](https://github.com/NandhaKishorM/laya/pull/1515) · fix uvicorn log-level case sensitivity in the serve test suite · shipped in `v0.5.1` |
+
+<img src="assets/divider.svg" width="100%" alt="" />
+
+## `$ git log --author=aniket --status=open`
+
+| repo | contribution under review |
+| :--- | :--- |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6725](https://github.com/repowise-dev/repowise/pull/6725) · detect stranded `.git/hooks` post-commit hook when `core.hooksPath` is set & support linked worktrees (#6723) |
+| **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20167](https://github.com/OpenHands/OpenHands/pull/20167) · support OpenAI profile prefix reconciliation in chat composer (#20053) |
 
 <img src="assets/divider.svg" width="100%" alt="" />
 
