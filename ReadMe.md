@@ -102,6 +102,7 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6755](https://github.com/repowise-dev/repowise/pull/6755) · surface `provider_missing` setup action & code-only init note (#6724) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6751](https://github.com/repowise-dev/repowise/pull/6751) · enforce principal repo scope across workspace target routing (#6651) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6750](https://github.com/repowise-dev/repowise/pull/6750) · scope coordinator `health_check` SQL counts by `repository_id` in shared `wiki.db` (#6749) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6725](https://github.com/repowise-dev/repowise/pull/6725) · detect stranded `.git/hooks` post-commit hook when `core.hooksPath` is set & support linked worktrees (#6723) |
