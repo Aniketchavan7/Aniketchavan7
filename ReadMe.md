@@ -104,6 +104,8 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
+| **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2209](https://github.com/tashfeenahmed/freellmapi/pull/2209) · preserve custom endpoint display name as endpoint label (#2207) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6751](https://github.com/repowise-dev/repowise/pull/6751) · enforce principal repo scope across workspace target routing (#6651) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6725](https://github.com/repowise-dev/repowise/pull/6725) · detect stranded `.git/hooks` post-commit hook when `core.hooksPath` is set & support linked worktrees (#6723) |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#19912](https://github.com/OpenHands/OpenHands/pull/19912) · redact frontier model API keys in MCP error scrubber (#19874) *(approved)* |
