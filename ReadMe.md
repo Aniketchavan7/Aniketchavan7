@@ -102,6 +102,7 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6750](https://github.com/repowise-dev/repowise/pull/6750) · scope coordinator `health_check` SQL counts by `repository_id` in shared `wiki.db` (#6749) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6725](https://github.com/repowise-dev/repowise/pull/6725) · detect stranded `.git/hooks` post-commit hook when `core.hooksPath` is set & support linked worktrees (#6723) |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20167](https://github.com/OpenHands/OpenHands/pull/20167) · support OpenAI profile prefix reconciliation in chat composer (#20053) |
 
