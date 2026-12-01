@@ -9,6 +9,7 @@ import os
 import subprocess
 import urllib.request
 from collections import defaultdict
+from datetime import UTC, datetime
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "Aniketchavan7")
@@ -18,11 +19,13 @@ ASSETS_DIR = ROOT / "assets"
 GRAPHQL_QUERY = """
 query($login: String!) {
   user(login: $login) {
+    createdAt
     followers { totalCount }
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       nodes {
         name
         isPrivate
+        isArchived
         stargazerCount
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
@@ -86,8 +89,8 @@ def _resolve_token() -> str:
     return subprocess.check_output(["gh", "auth", "token"], text=True).strip()
 
 
-def _fetch_graphql(token: str) -> dict:
-    payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": USERNAME}}).encode("utf-8")
+def _post_graphql(token: str, query: str, variables: dict) -> dict:
+    payload = json.dumps({"query": query, "variables": variables}).encode("utf-8")
     req = urllib.request.Request(
         "https://api.github.com/graphql",
         data=payload,
@@ -103,6 +106,32 @@ def _fetch_graphql(token: str) -> dict:
     if "errors" in data:
         raise RuntimeError(f"GraphQL error: {data['errors']}")
     return data["data"]["user"]
+
+
+def _fetch_all_time_commits(token: str, created_year: int) -> int:
+    """Sum public and restricted commit contributions across all account years."""
+    current_year = datetime.now(UTC).year
+    spans = "\n".join(
+        f'    y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") '
+        "{ totalCommitContributions restrictedContributionsCount }"
+        for y in range(created_year, current_year + 1)
+    )
+    query = f"query($login: String!) {{\n  user(login: $login) {{\n{spans}\n  }}\n}}"
+    data = _post_graphql(token, query, {"login": USERNAME})
+    total = 0
+    for y in range(created_year, current_year + 1):
+        col = data.get(f"y{y}") or {}
+        total += int(col.get("totalCommitContributions", 0)) + int(
+            col.get("restrictedContributionsCount", 0)
+        )
+    return total
+
+
+def _fetch_graphql(token: str) -> dict:
+    user = _post_graphql(token, GRAPHQL_QUERY, {"login": USERNAME})
+    created_year = int(str(user.get("createdAt", "2021"))[:4])
+    user["allTimeCommits"] = _fetch_all_time_commits(token, created_year)
+    return user
 
 
 def _exp_cdf(x: float) -> float:
@@ -135,8 +164,10 @@ def _activity_rank(commits: int, prs: int, issues: int, reviews: int) -> tuple[s
 
 def _render_stats_svg(user: dict) -> str:
     contrib = user["contributionsCollection"]
-    commits = int(contrib["totalCommitContributions"]) + int(contrib["restrictedContributionsCount"])
-    yearly_total = int(contrib["contributionCalendar"]["totalContributions"])
+    yearly_commits = int(contrib["totalCommitContributions"]) + int(
+        contrib["restrictedContributionsCount"]
+    )
+    all_time_commits = max(int(user.get("allTimeCommits", 0)), yearly_commits)
     reviews = int(contrib["totalPullRequestReviewContributions"])
     total_prs = int(user["pullRequests"]["totalCount"])
     merged_prs = int(user["mergedPRs"]["totalCount"])
@@ -145,7 +176,7 @@ def _render_stats_svg(user: dict) -> str:
     contributed_to = int(user["repositoriesContributedTo"]["totalCount"])
     stars = sum(int(r["stargazerCount"]) for r in user["allOwnedRepos"]["nodes"])
 
-    grade, activity_pct = _activity_rank(max(commits, yearly_total - total_prs - issues - reviews), total_prs, issues, reviews)
+    grade, activity_pct = _activity_rank(all_time_commits, total_prs, issues, reviews)
     radius = 40.0
     circumference = 2.0 * 3.1415926535 * radius
     progress = max(0.05, min(0.995, (100.0 - activity_pct) / 100.0))
@@ -153,7 +184,7 @@ def _render_stats_svg(user: dict) -> str:
 
     rows = [
         ("star", "Total Stars Earned", f"{stars:,}"),
-        ("commit", "Yearly Contributions", f"{yearly_total:,}"),
+        ("commit", "All-Time Commits", f"{all_time_commits:,}"),
         ("pr", "PRs Merged", f"{merged_prs:,} ({merge_pct:.1f}%)"),
         ("review", "PR Reviews", f"{reviews:,}"),
         ("issue", "Issues Opened", f"{issues:,}"),
@@ -213,7 +244,7 @@ def _render_top_langs_svg(user: dict) -> str:
     totals: dict[str, int] = defaultdict(int)
     colors: dict[str, str] = {}
     for repo in user["repositories"]["nodes"]:
-        if repo["isPrivate"]:
+        if repo["isPrivate"] or repo.get("isArchived"):
             continue
         for edge in repo["languages"]["edges"]:
             name = edge["node"]["name"]

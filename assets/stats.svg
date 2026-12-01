@@ -26,8 +26,8 @@
   <text x="50" y="66" class="label">Total Stars Earned:</text>
   <text x="304" y="66" text-anchor="end" class="value">99</text>
   <g transform="translate(26, 77)" fill="#9ece6a"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></g>
-  <text x="50" y="89" class="label">Yearly Contributions:</text>
-  <text x="304" y="89" text-anchor="end" class="value">2,128</text>
+  <text x="50" y="89" class="label">All-Time Commits:</text>
+  <text x="304" y="89" text-anchor="end" class="value">3,363</text>
   <g transform="translate(26, 100)" fill="#7dcfff"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm6.25 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 7.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 0v3.5a.75.75 0 0 1-1.5 0v-3.5a2.25 2.25 0 1 1 1.5 0Zm7.25.25a2.25 2.25 0 1 1-2.5 2.236V6.75a.75.75 0 0 0-.75-.75H7.81l1.22 1.22a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L5.47 5.78a.75.75 0 0 1 0-1.06l2.5-2.5a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L7.81 4.5H9a2.25 2.25 0 0 1 2.25 2.25v1.486A2.25 2.25 0 0 1 12.25 8Z"/></g>
   <text x="50" y="112" class="label">PRs Merged:</text>
   <text x="304" y="112" text-anchor="end" class="value">161 (75.6%)</text>
@@ -44,10 +44,10 @@
   <g transform="translate(407, 102)">
     <circle cx="0" cy="0" r="40" fill="none" stroke="#292e42" stroke-width="7"/>
     <circle cx="0" cy="0" r="40" fill="none" stroke="url(#ringGrad)" stroke-width="7"
-            stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="7.05"
+            stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="6.31"
             transform="rotate(-90)"/>
     <text x="0" y="9" text-anchor="middle" class="grade">A+</text>
   </g>
-  <text x="407" y="164" text-anchor="middle" class="sub">Top 2.8%</text>
+  <text x="407" y="164" text-anchor="middle" class="sub">Top 2.5%</text>
   <text x="407" y="180" text-anchor="middle" class="cap">Engineering Activity</text>
 </svg>
