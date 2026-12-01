@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="175" viewBox="0 0 495 175" role="img" aria-label="Top Languages">
+  <style>
+    .title { font: 700 16px 'Segoe UI', Ubuntu, Sans-Serif; fill: #bb9af7; }
+    .lang { font: 600 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #c0caf5; }
+    .pct { font: 600 12px 'JetBrains Mono', Consolas, monospace; fill: #7aa2f7; }
+  </style>
+  <defs>
+    <linearGradient id="langBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="50%" stop-color="#bb9af7"/>
+      <stop offset="100%" stop-color="#7dcfff"/>
+    </linearGradient>
+    <clipPath id="barClip">
+      <rect x="25" y="52" width="445" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+
+  <rect x="1" y="1" width="493" height="173" rx="10" fill="#1a1b26" stroke="url(#langBorder)" stroke-width="1.5"/>
+  <text x="25" y="34" class="title">Most Used Languages</text>
+
+  <rect x="25" y="52" width="445" height="10" rx="5" fill="#292e42"/>
+  <g clip-path="url(#barClip)">
+    <rect x="25.00" y="52" width="189.58" height="10" fill="#3178c6"/>
+    <rect x="214.58" y="52" width="82.73" height="10" fill="#3572A5"/>
+    <rect x="297.31" y="52" width="79.74" height="10" fill="#e34c26"/>
+    <rect x="377.05" y="52" width="32.36" height="10" fill="#DA5B0B"/>
+    <rect x="409.41" y="52" width="29.82" height="10" fill="#b07219"/>
+    <rect x="439.23" y="52" width="20.33" height="10" fill="#f1e05a"/>
+    <rect x="459.56" y="52" width="10.44" height="10" fill="#565f89"/>
+  </g>
+
+  <circle cx="31" cy="91" r="5" fill="#3178c6"/>
+  <text x="43" y="95" class="lang">TypeScript <tspan class="pct">42.6%</tspan></text>
+  <circle cx="259" cy="91" r="5" fill="#3572A5"/>
+  <text x="271" y="95" class="lang">Python <tspan class="pct">18.6%</tspan></text>
+  <circle cx="31" cy="119" r="5" fill="#e34c26"/>
+  <text x="43" y="123" class="lang">HTML <tspan class="pct">17.9%</tspan></text>
+  <circle cx="259" cy="119" r="5" fill="#DA5B0B"/>
+  <text x="271" y="123" class="lang">Jupyter Notebook <tspan class="pct">7.3%</tspan></text>
+  <circle cx="31" cy="147" r="5" fill="#b07219"/>
+  <text x="43" y="151" class="lang">Java <tspan class="pct">6.7%</tspan></text>
+  <circle cx="259" cy="147" r="5" fill="#f1e05a"/>
+  <text x="271" y="151" class="lang">JavaScript <tspan class="pct">4.6%</tspan></text>
+</svg>

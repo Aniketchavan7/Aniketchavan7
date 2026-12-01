@@ -102,6 +102,7 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6751](https://github.com/repowise-dev/repowise/pull/6751) · enforce principal repo scope across workspace target routing (#6651) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6750](https://github.com/repowise-dev/repowise/pull/6750) · scope coordinator `health_check` SQL counts by `repository_id` in shared `wiki.db` (#6749) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6725](https://github.com/repowise-dev/repowise/pull/6725) · detect stranded `.git/hooks` post-commit hook when `core.hooksPath` is set & support linked worktrees (#6723) |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20167](https://github.com/OpenHands/OpenHands/pull/20167) · support OpenAI profile prefix reconciliation in chat composer (#20053) |
@@ -123,10 +124,10 @@ class Aniket:
 ## `$ top`
 
 <div align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Aniketchavan7&show_icons=true&hide_border=true&bg_color=1a1b26&title_color=bb9af7&text_color=c0caf5&icon_color=7aa2f7&ring_color=7dcfff&show=reviews,prs_merged,prs_merged_percentage" height="170" alt="GitHub stats" />
+  <img src="assets/stats.svg" height="170" alt="GitHub stats" />
   <img src="https://streak-stats.demolab.com/?user=Aniketchavan7&hide_border=true&background=1a1b26&ring=bb9af7&fire=ff9e64&currStreakNum=c0caf5&sideNums=c0caf5&currStreakLabel=7aa2f7&sideLabels=7aa2f7&dates=565f89" height="170" alt="GitHub streak" />
   <br/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Aniketchavan7&layout=compact&hide_border=true&bg_color=1a1b26&title_color=bb9af7&text_color=c0caf5" height="150" alt="Top languages" />
+  <img src="assets/top-langs.svg" height="150" alt="Top languages" />
 </div>
 
 <img src="assets/divider.svg" width="100%" alt="" />
