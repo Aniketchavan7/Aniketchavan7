@@ -22,14 +22,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Generate stats and top languages SVGs
+      - name: Update and commit stats SVGs
         env:
-          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+          STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
           GITHUB_USERNAME: Aniketchavan7
-        run: python scripts/generate_stats.py
-      - name: Commit updated stats SVGs if changed
         shell: bash
         run: |
+          if [ -z "$STATS_TOKEN" ]; then
+            echo "GH_STATS_TOKEN secret not set; preserving full-scope local SVGs."
+            exit 0
+          fi
+          GH_TOKEN="$STATS_TOKEN" python scripts/generate_stats.py
           git add assets/stats.svg assets/top-langs.svg
           if git diff --cached --quiet; then
             echo "Stats unchanged; nothing to commit."
@@ -38,4 +41,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit --quiet --message "stats: update live GitHub stats SVGs"
+          git pull --rebase --quiet
           git push --quiet
