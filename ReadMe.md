@@ -104,6 +104,8 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19302](https://github.com/LibreChat-AI/LibreChat/pull/19302) · surface attachment text-extraction fallback warnings on upload and turn delivery (#19200) |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6790](https://github.com/repowise-dev/repowise/pull/6790) · recover literal ampersands in JSX text and quoted attributes (#6558) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
 | **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2209](https://github.com/tashfeenahmed/freellmapi/pull/2209) · preserve custom endpoint display name as endpoint label (#2207) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6751](https://github.com/repowise-dev/repowise/pull/6751) · enforce principal repo scope across workspace target routing (#6651) |
