@@ -125,11 +125,13 @@ class Aniket:
 ## `$ cat ~/.achievements`
 
 <div align="center">
-  <a href="https://github.com/Aniketchavan7?tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/pull-shark-default.png" width="80" alt="Pull Shark" title="Pull Shark" /></a>
+  <a href="https://github.com/Aniketchavan7?achievement=pair-extraordinaire&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/pair-extraordinaire-default.png" width="80" alt="Pair Extraordinaire" title="Pair Extraordinaire" /></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/Aniketchavan7?tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/yolo-default.png" width="80" alt="YOLO" title="YOLO" /></a>
+  <a href="https://github.com/Aniketchavan7?achievement=pull-shark&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/tiers/pull-shark-silver.png" width="80" alt="Pull Shark x3" title="Pull Shark (x3 — Silver)" /></a>
   &nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/Aniketchavan7?tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/quickdraw-default.png" width="80" alt="Quickdraw" title="Quickdraw" /></a>
+  <a href="https://github.com/Aniketchavan7?achievement=yolo&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/yolo-default.png" width="80" alt="YOLO" title="YOLO" /></a>
+  &nbsp;&nbsp;&nbsp;
+  <a href="https://github.com/Aniketchavan7?achievement=quickdraw&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/quickdraw-default.png" width="80" alt="Quickdraw" title="Quickdraw" /></a>
 </div>
 
 <img src="assets/divider.svg" width="100%" alt="" />
