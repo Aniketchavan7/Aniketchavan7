@@ -137,7 +137,7 @@ class Aniket:
 
 <div align="center">
   <img src="assets/stats.svg" height="170" alt="GitHub stats" />
-  <img src="https://streak-stats.demolab.com/?user=Aniketchavan7&hide_border=true&background=1a1b26&ring=bb9af7&fire=ff9e64&currStreakNum=c0caf5&sideNums=c0caf5&currStreakLabel=7aa2f7&sideLabels=7aa2f7&dates=565f89" height="170" alt="GitHub streak" />
+  <img src="assets/streak.svg" height="170" alt="GitHub streak" />
   <br/>
   <img src="assets/top-langs.svg" height="150" alt="Top languages" />
 </div>

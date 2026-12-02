@@ -33,7 +33,7 @@ jobs:
             exit 0
           fi
           GH_TOKEN="$STATS_TOKEN" python scripts/generate_stats.py
-          git add assets/stats.svg assets/top-langs.svg
+          git add assets/stats.svg assets/streak.svg assets/top-langs.svg
           if git diff --cached --quiet; then
             echo "Stats unchanged; nothing to commit."
             exit 0

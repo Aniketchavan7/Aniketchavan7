@@ -3,13 +3,14 @@
 
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import os
 import subprocess
 import urllib.request
 from collections import defaultdict
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 USERNAME = os.environ.get("GITHUB_USERNAME", "Aniketchavan7")
@@ -108,29 +109,41 @@ def _post_graphql(token: str, query: str, variables: dict) -> dict:
     return data["data"]["user"]
 
 
-def _fetch_all_time_commits(token: str, created_year: int) -> int:
-    """Sum public and restricted commit contributions across all account years."""
+def _fetch_all_time_history(token: str, created_year: int) -> tuple[int, int, dict[str, int]]:
+    """Sum commits and collect multi-year daily calendar counts across all account years."""
     current_year = datetime.now(UTC).year
     spans = "\n".join(
         f'    y{y}: contributionsCollection(from: "{y}-01-01T00:00:00Z", to: "{y}-12-31T23:59:59Z") '
-        "{ totalCommitContributions restrictedContributionsCount }"
+        "{ totalCommitContributions restrictedContributionsCount "
+        "contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } } }"
         for y in range(created_year, current_year + 1)
     )
     query = f"query($login: String!) {{\n  user(login: $login) {{\n{spans}\n  }}\n}}"
     data = _post_graphql(token, query, {"login": USERNAME})
-    total = 0
+    total_commits = 0
+    total_contributions = 0
+    day_counts: dict[str, int] = {}
     for y in range(created_year, current_year + 1):
         col = data.get(f"y{y}") or {}
-        total += int(col.get("totalCommitContributions", 0)) + int(
+        total_commits += int(col.get("totalCommitContributions", 0)) + int(
             col.get("restrictedContributionsCount", 0)
         )
-    return total
+        cal = col.get("contributionCalendar") or {}
+        total_contributions += int(cal.get("totalContributions", 0))
+        for week in cal.get("weeks", []):
+            for day in week.get("contributionDays", []):
+                ds = day["date"]
+                day_counts[ds] = max(day_counts.get(ds, 0), int(day["contributionCount"]))
+    return total_commits, total_contributions, day_counts
 
 
 def _fetch_graphql(token: str) -> dict:
     user = _post_graphql(token, GRAPHQL_QUERY, {"login": USERNAME})
     created_year = int(str(user.get("createdAt", "2021"))[:4])
-    user["allTimeCommits"] = _fetch_all_time_commits(token, created_year)
+    commits, total_contribs, day_counts = _fetch_all_time_history(token, created_year)
+    user["allTimeCommits"] = commits
+    user["allTimeCalendarTotal"] = total_contribs
+    user["calendarDayCounts"] = day_counts
     return user
 
 
@@ -314,13 +327,167 @@ def _render_top_langs_svg(user: dict) -> str:
 """
 
 
+def _format_day(day: date, include_year: bool = False) -> str:
+    base = day.strftime("%b ") + str(day.day)
+    return f"{base}, {day.year}" if include_year else base
+
+
+def _format_streak_range(start_str: str | None, end_str: str | None, current_year: int) -> str:
+    if not start_str or not end_str:
+        return "No active days"
+    start = date.fromisoformat(start_str)
+    end = date.fromisoformat(end_str)
+    include_year = start.year != end.year or end.year != current_year
+    if start == end:
+        return _format_day(start, include_year=end.year != current_year)
+    return f"{_format_day(start, include_year=include_year)} - {_format_day(end, include_year=include_year)}"
+
+
+def compute_streaks(
+    day_counts: dict[str, int],
+    today: date | None = None,
+) -> dict[str, str | int | None]:
+    """Compute current and longest UTC contribution streaks from daily calendar counts."""
+    ref_today = today or datetime.now(UTC).date()
+    today_iso = ref_today.isoformat()
+    dates = sorted(ds for ds in day_counts if ds <= today_iso)
+
+    best_len, best_start, best_end = 0, None, None
+    run_len, run_start, run_end = 0, None, None
+    prev_day: date | None = None
+    for ds in dates:
+        day = date.fromisoformat(ds)
+        if day_counts.get(ds, 0) > 0:
+            if prev_day is not None and (day - prev_day).days == 1 and run_len > 0:
+                run_len += 1
+                run_end = ds
+            else:
+                run_len = 1
+                run_start = ds
+                run_end = ds
+            if run_len >= best_len:
+                best_len, best_start, best_end = run_len, run_start, run_end
+        else:
+            run_len = 0
+        prev_day = day
+
+    # Allow yesterday to bridge an ongoing streak until UTC midnight passes.
+    cursor = ref_today
+    if day_counts.get(cursor.isoformat(), 0) == 0:
+        cursor = ref_today - timedelta(days=1)
+
+    curr_len, curr_start, curr_end = 0, None, None
+    if day_counts.get(cursor.isoformat(), 0) > 0:
+        curr_end = cursor.isoformat()
+        while day_counts.get(cursor.isoformat(), 0) > 0:
+            curr_start = cursor.isoformat()
+            curr_len += 1
+            cursor -= timedelta(days=1)
+
+    return {
+        "current_length": curr_len,
+        "current_start": curr_start,
+        "current_end": curr_end,
+        "longest_length": best_len,
+        "longest_start": best_start,
+        "longest_end": best_end,
+    }
+
+
+def _render_streak_svg(user: dict, today: date | None = None) -> str:
+    ref_today = today or datetime.now(UTC).date()
+    day_counts: dict[str, int] = user.get("calendarDayCounts") or {}
+    total_contribs = int(user.get("allTimeCalendarTotal", 0))
+    created_raw = str(user.get("createdAt", "2021-01-01"))[:10]
+    created_label = _format_day(date.fromisoformat(created_raw), include_year=True)
+    streaks = compute_streaks(day_counts, today=ref_today)
+
+    curr_len = int(streaks["current_length"] or 0)
+    longest_len = int(streaks["longest_length"] or 0)
+    curr_range = _format_streak_range(
+        streaks["current_start"] if isinstance(streaks["current_start"], str) else None,
+        streaks["current_end"] if isinstance(streaks["current_end"], str) else None,
+        ref_today.year,
+    )
+    longest_range = _format_streak_range(
+        streaks["longest_start"] if isinstance(streaks["longest_start"], str) else None,
+        streaks["longest_end"] if isinstance(streaks["longest_end"], str) else None,
+        ref_today.year,
+    )
+
+    radius = 38.0
+    circumference = 2.0 * 3.1415926535 * radius
+    ratio = (curr_len / longest_len) if longest_len > 0 else 0.0
+    progress = max(0.08, min(1.0, ratio)) if curr_len > 0 else 0.0
+    dash_offset = circumference * (1.0 - progress)
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205" role="img" aria-label="{html.escape(USERNAME)}'s GitHub Streak">
+  <style>
+    .num {{ font: 800 26px 'Segoe UI', Ubuntu, Sans-Serif; fill: #c0caf5; }}
+    .curr-num {{ font: 800 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #c0caf5; }}
+    .label {{ font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #7aa2f7; }}
+    .curr-label {{ font: 700 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #7aa2f7; }}
+    .dates {{ font: 600 11px 'JetBrains Mono', 'Fira Code', Consolas, monospace; fill: #565f89; }}
+  </style>
+  <defs>
+    <linearGradient id="streakBorder" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7aa2f7"/>
+      <stop offset="50%" stop-color="#bb9af7"/>
+      <stop offset="100%" stop-color="#7dcfff"/>
+    </linearGradient>
+    <linearGradient id="streakRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dcfff"/>
+      <stop offset="100%" stop-color="#bb9af7"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="493" height="203" rx="10" fill="#1a1b26" stroke="url(#streakBorder)" stroke-width="1.5"/>
+
+  <line x1="165" y1="30" x2="165" y2="175" stroke="#292e42" stroke-width="1.5"/>
+  <line x1="330" y1="30" x2="330" y2="175" stroke="#292e42" stroke-width="1.5"/>
+
+  <text x="82.5" y="84" text-anchor="middle" class="num">{total_contribs:,}</text>
+  <text x="82.5" y="116" text-anchor="middle" class="label">Total Contributions</text>
+  <text x="82.5" y="142" text-anchor="middle" class="dates">{html.escape(created_label)} - Present</text>
+
+  <g transform="translate(247.5, 82)">
+    <circle cx="0" cy="0" r="{radius:.0f}" fill="none" stroke="#292e42" stroke-width="6.5"/>
+    <circle cx="0" cy="0" r="{radius:.0f}" fill="none" stroke="url(#streakRing)" stroke-width="6.5"
+            stroke-linecap="round" stroke-dasharray="{circumference:.2f}" stroke-dashoffset="{dash_offset:.2f}"
+            transform="rotate(-90)"/>
+    <g transform="translate(-12, -52)">
+      <rect x="2" y="2" width="20" height="20" rx="10" fill="#1a1b26"/>
+      <path d="M12.6 2.3c.3 2.4-.9 4.2-2.2 5.7-.9 1-1.3 2-1.1 3.1.2 1 .9 1.8 1.9 2.2-2-.1-3.8-1.6-4.1-3.8-.8.9-1.2 2.1-1.1 3.4.3 3.2 3 5.6 6.2 5.6 3.5 0 6.3-2.8 6.3-6.3 0-3.7-2.2-6.8-5.9-9.9Z" fill="#ff9e64"/>
+    </g>
+    <text x="0" y="10" text-anchor="middle" class="curr-num">{curr_len}</text>
+  </g>
+  <text x="247.5" y="146" text-anchor="middle" class="curr-label">Current Streak</text>
+  <text x="247.5" y="168" text-anchor="middle" class="dates">{html.escape(curr_range)}</text>
+
+  <text x="412.5" y="84" text-anchor="middle" class="num">{longest_len}</text>
+  <text x="412.5" y="116" text-anchor="middle" class="label">Longest Streak</text>
+  <text x="412.5" y="142" text-anchor="middle" class="dates">{html.escape(longest_range)}</text>
+</svg>
+"""
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate GitHub stats, streak, and language SVGs.")
+    parser.add_argument(
+        "--streak-only",
+        action="store_true",
+        help="Regenerate only assets/streak.svg",
+    )
+    args = parser.parse_args()
+
     token = _resolve_token()
     user = _fetch_graphql(token)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    (ASSETS_DIR / "stats.svg").write_text(_render_stats_svg(user), encoding="utf-8")
-    (ASSETS_DIR / "top-langs.svg").write_text(_render_top_langs_svg(user), encoding="utf-8")
-    print("Generated assets/stats.svg and assets/top-langs.svg")
+    (ASSETS_DIR / "streak.svg").write_text(_render_streak_svg(user), encoding="utf-8")
+    if not args.streak_only:
+        (ASSETS_DIR / "stats.svg").write_text(_render_stats_svg(user), encoding="utf-8")
+        (ASSETS_DIR / "top-langs.svg").write_text(_render_top_langs_svg(user), encoding="utf-8")
+    print("Generated assets SVGs")
 
 
 if __name__ == "__main__":
