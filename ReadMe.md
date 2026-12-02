@@ -117,7 +117,6 @@ class Aniket:
 | **[BerriAI/litellm](https://github.com/BerriAI/litellm)** | [#53198](https://github.com/BerriAI/litellm/pull/53198) · reject explicit null values in callback variables (#53152) |
 | **[567-labs/instructor](https://github.com/567-labs/instructor)** | [#3091](https://github.com/567-labs/instructor/pull/3091) · raise `ResponseParsingError` on unparseable xAI responses (#3083) |
 | **[567-labs/instructor](https://github.com/567-labs/instructor)** | [#3090](https://github.com/567-labs/instructor/pull/3090) · recover data-URI payload in OpenAI & GenAI audio encoders (#3068) |
-| **[ogx-ai/ogx](https://github.com/ogx-ai/ogx)** | [#7062](https://github.com/ogx-ai/ogx/pull/7062) · assign unique IDs to list-input messages without IDs (#7057) |
 | **[ogx-ai/ogx](https://github.com/ogx-ai/ogx)** | [#7048](https://github.com/ogx-ai/ogx/pull/7048) · surface warning on dropped `cache_control` & track cache creation tokens (#6952) |
 
 <img src="assets/divider.svg" width="100%" alt="" />

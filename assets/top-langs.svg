@@ -20,17 +20,17 @@
 
   <rect x="25" y="52" width="445" height="10" rx="5" fill="#292e42"/>
   <g clip-path="url(#barClip)">
-    <rect x="25.00" y="52" width="134.02" height="10" fill="#3572A5"/>
-    <rect x="159.02" y="52" width="116.26" height="10" fill="#e34c26"/>
-    <rect x="275.28" y="52" width="104.07" height="10" fill="#3178c6"/>
-    <rect x="379.35" y="52" width="51.14" height="10" fill="#b07219"/>
-    <rect x="430.50" y="52" width="28.17" height="10" fill="#f1e05a"/>
-    <rect x="458.67" y="52" width="8.78" height="10" fill="#663399"/>
-    <rect x="467.44" y="52" width="2.56" height="10" fill="#565f89"/>
+    <rect x="25.00" y="52" width="134.51" height="10" fill="#3572A5"/>
+    <rect x="159.51" y="52" width="116.08" height="10" fill="#e34c26"/>
+    <rect x="275.59" y="52" width="103.91" height="10" fill="#3178c6"/>
+    <rect x="379.49" y="52" width="51.06" height="10" fill="#b07219"/>
+    <rect x="430.56" y="52" width="28.13" height="10" fill="#f1e05a"/>
+    <rect x="458.68" y="52" width="8.76" height="10" fill="#663399"/>
+    <rect x="467.45" y="52" width="2.55" height="10" fill="#565f89"/>
   </g>
 
   <circle cx="31" cy="91" r="5" fill="#3572A5"/>
-  <text x="43" y="95" class="lang">Python <tspan class="pct">30.1%</tspan></text>
+  <text x="43" y="95" class="lang">Python <tspan class="pct">30.2%</tspan></text>
   <circle cx="259" cy="91" r="5" fill="#e34c26"/>
   <text x="271" y="95" class="lang">HTML <tspan class="pct">26.1%</tspan></text>
   <circle cx="31" cy="119" r="5" fill="#3178c6"/>

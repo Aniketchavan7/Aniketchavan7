@@ -8,6 +8,8 @@ on:
     paths:
       - ".github/workflows/stats.yml"
       - "scripts/generate_stats.py"
+      - "scripts/check_pr_status.py"
+      - "ReadMe.md"
 
 permissions:
   contents: write
@@ -15,6 +17,21 @@ permissions:
 concurrency: stats
 
 jobs:
+  verify-pr-tables:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify PR tables match live GitHub state
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || github.token }}
+        run: python scripts/check_pr_status.py
+
   stats:
     runs-on: ubuntu-latest
     steps:

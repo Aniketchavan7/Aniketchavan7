@@ -36,9 +36,6 @@ query($login: String!) {
         }
       }
     }
-    allOwnedRepos: repositories(first: 100, ownerAffiliations: OWNER) {
-      nodes { stargazerCount }
-    }
     pullRequests(first: 1) { totalCount }
     mergedPRs: pullRequests(states: MERGED) { totalCount }
     issues(first: 1) { totalCount }
@@ -187,7 +184,7 @@ def _render_stats_svg(user: dict) -> str:
     merge_pct = (merged_prs / total_prs * 100.0) if total_prs else 0.0
     issues = int(user["issues"]["totalCount"])
     contributed_to = int(user["repositoriesContributedTo"]["totalCount"])
-    stars = sum(int(r["stargazerCount"]) for r in user["allOwnedRepos"]["nodes"])
+    stars = sum(int(r["stargazerCount"]) for r in user["repositories"]["nodes"])
 
     grade, activity_pct = _activity_rank(all_time_commits, total_prs, issues, reviews)
     radius = 40.0
