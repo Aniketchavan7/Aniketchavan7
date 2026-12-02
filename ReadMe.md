@@ -104,6 +104,7 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[PrefectHQ/prefect](https://github.com/PrefectHQ/prefect)** | [#24172](https://github.com/PrefectHQ/prefect/pull/24172) · return held slots when global concurrency limit is disabled (#23733) |
 | **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19302](https://github.com/LibreChat-AI/LibreChat/pull/19302) · surface attachment text-extraction fallback warnings on upload and turn delivery (#19200) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6790](https://github.com/repowise-dev/repowise/pull/6790) · recover literal ampersands in JSX text and quoted attributes (#6558) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
