@@ -124,6 +124,8 @@ class Aniket:
 ## `$ cat ~/.achievements`
 
 <div align="center">
+  <a href="https://github.com/Aniketchavan7?achievement=galaxy-brain&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/galaxy-brain-default.png" width="80" alt="Galaxy Brain" title="Galaxy Brain" /></a>
+  &nbsp;&nbsp;&nbsp;
   <a href="https://github.com/Aniketchavan7?achievement=pair-extraordinaire&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/pair-extraordinaire-default.png" width="80" alt="Pair Extraordinaire" title="Pair Extraordinaire" /></a>
   &nbsp;&nbsp;&nbsp;
   <a href="https://github.com/Aniketchavan7?achievement=pull-shark&tab=achievements"><img src="https://raw.githubusercontent.com/Schweinepriester/github-profile-achievements/main/images/tiers/pull-shark-silver.png" width="80" alt="Pull Shark x3" title="Pull Shark (x3 — Silver)" /></a>
