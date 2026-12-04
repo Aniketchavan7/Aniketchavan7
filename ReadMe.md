@@ -89,7 +89,10 @@ class Aniket:
 | repo | merged contribution |
 | :--- | :--- |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6755](https://github.com/repowise-dev/repowise/pull/6755) · add `provider_missing` setup action & code-only init note (#6724) |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6751](https://github.com/repowise-dev/repowise/pull/6751) · enforce principal repo scope across workspace target routing (#6651) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6750](https://github.com/repowise-dev/repowise/pull/6750) · scope coordinator `health_check` SQL counts by `repository_id` in shared `wiki.db` (#6749) |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6725](https://github.com/repowise-dev/repowise/pull/6725) · detect stranded `.git/hooks` post-commit hook when `core.hooksPath` is set & support linked worktrees (#6723) |
+| **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2209](https://github.com/tashfeenahmed/freellmapi/pull/2209) · preserve custom endpoint display name as endpoint label (#2207) |
 | **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2105](https://github.com/tashfeenahmed/freellmapi/pull/2105) · reject unservable pinned model IDs on `/v1/messages` (#2090) |
 | **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2027](https://github.com/tashfeenahmed/freellmapi/pull/2027) · add round-robin key selection strategy to router (#2022) |
 | **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2026](https://github.com/tashfeenahmed/freellmapi/pull/2026) · increase model catalog size limit & add `CUSTOM_MODEL_CATALOG_MAX_MB` support |
@@ -108,9 +111,6 @@ class Aniket:
 | **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19302](https://github.com/LibreChat-AI/LibreChat/pull/19302) · surface attachment text-extraction fallback warnings on upload and turn delivery (#19200) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6790](https://github.com/repowise-dev/repowise/pull/6790) · recover literal ampersands in JSX text and quoted attributes (#6558) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
-| **[tashfeenahmed/freellmapi](https://github.com/tashfeenahmed/freellmapi)** | [#2209](https://github.com/tashfeenahmed/freellmapi/pull/2209) · preserve custom endpoint display name as endpoint label (#2207) |
-| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6751](https://github.com/repowise-dev/repowise/pull/6751) · enforce principal repo scope across workspace target routing (#6651) |
-| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6725](https://github.com/repowise-dev/repowise/pull/6725) · detect stranded `.git/hooks` post-commit hook when `core.hooksPath` is set & support linked worktrees (#6723) |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#19912](https://github.com/OpenHands/OpenHands/pull/19912) · redact frontier model API keys in MCP error scrubber (#19874) *(approved)* |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20167](https://github.com/OpenHands/OpenHands/pull/20167) · support OpenAI profile prefix reconciliation in chat composer (#20053) |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#19914](https://github.com/OpenHands/OpenHands/pull/19914) · pad inline code when content starts and ends with space (#19857) |
