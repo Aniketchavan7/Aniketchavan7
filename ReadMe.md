@@ -107,7 +107,9 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)** | [#17829](https://github.com/Significant-Gravitas/AutoGPT/pull/17829) · allow Date inputs with defaults to be emptied (#17616) |
 | **[PrefectHQ/prefect](https://github.com/PrefectHQ/prefect)** | [#24172](https://github.com/PrefectHQ/prefect/pull/24172) · return held slots when global concurrency limit is disabled (#23733) |
+| **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19528](https://github.com/LibreChat-AI/LibreChat/pull/19528) · reconcile duplicate OAuth `prompt` parameter on `offline_access` (#19481) |
 | **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19302](https://github.com/LibreChat-AI/LibreChat/pull/19302) · surface attachment text-extraction fallback warnings on upload and turn delivery (#19200) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6790](https://github.com/repowise-dev/repowise/pull/6790) · recover literal ampersands in JSX text and quoted attributes (#6558) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
