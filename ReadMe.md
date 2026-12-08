@@ -113,9 +113,11 @@ class Aniket:
 | **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19302](https://github.com/LibreChat-AI/LibreChat/pull/19302) · surface attachment text-extraction fallback warnings on upload and turn delivery (#19200) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6790](https://github.com/repowise-dev/repowise/pull/6790) · recover literal ampersands in JSX text and quoted attributes (#6558) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
+| **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20446](https://github.com/OpenHands/OpenHands/pull/20446) · derive canvas wire contracts from `@openhands/typescript-client` (#16952) *(draft)* |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#19912](https://github.com/OpenHands/OpenHands/pull/19912) · redact frontier model API keys in MCP error scrubber (#19874) *(approved)* |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20167](https://github.com/OpenHands/OpenHands/pull/20167) · support OpenAI profile prefix reconciliation in chat composer (#20053) |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#19914](https://github.com/OpenHands/OpenHands/pull/19914) · pad inline code when content starts and ends with space (#19857) |
+| **[pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai)** | [#16714](https://github.com/pydantic/pydantic-ai/pull/16714) · preserve tool `side_effects` in Absurd checkpoint envelope (#13781) |
 | **[BerriAI/litellm](https://github.com/BerriAI/litellm)** | [#53198](https://github.com/BerriAI/litellm/pull/53198) · reject explicit null values in callback variables (#53152) |
 | **[567-labs/instructor](https://github.com/567-labs/instructor)** | [#3091](https://github.com/567-labs/instructor/pull/3091) · raise `ResponseParsingError` on unparseable xAI responses (#3083) |
 | **[567-labs/instructor](https://github.com/567-labs/instructor)** | [#3090](https://github.com/567-labs/instructor/pull/3090) · recover data-URI payload in OpenAI & GenAI audio encoders (#3068) |
