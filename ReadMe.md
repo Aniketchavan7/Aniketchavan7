@@ -88,6 +88,11 @@ class Aniket:
 
 | repo | merged contribution |
 | :--- | :--- |
+| **[kubeflow/mcp-apache-spark-history-server](https://github.com/kubeflow/mcp-apache-spark-history-server)** | [#310](https://github.com/kubeflow/mcp-apache-spark-history-server/pull/310) · re-auth on 401/403 for application endpoints and preserve 404 attempt fallback |
+| **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#20564](https://github.com/LibreChat-AI/LibreChat/pull/20564) · populate CSV export text column from message content parts (#20559) |
+| **[mesa/mesa-examples](https://github.com/mesa/mesa-examples)** | [#524](https://github.com/mesa/mesa-examples/pull/524) · point `rl_models` instructions to Hugging Face repo (#263) |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6790](https://github.com/repowise-dev/repowise/pull/6790) · recover literal ampersands in JSX text and quoted attributes (#6558) |
+| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6755](https://github.com/repowise-dev/repowise/pull/6755) · add `provider_missing` setup action & code-only init note (#6724) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6751](https://github.com/repowise-dev/repowise/pull/6751) · enforce principal repo scope across workspace target routing (#6651) |
 | **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6750](https://github.com/repowise-dev/repowise/pull/6750) · scope coordinator `health_check` SQL counts by `repository_id` in shared `wiki.db` (#6749) |
@@ -107,12 +112,13 @@ class Aniket:
 
 | repo | contribution under review |
 | :--- | :--- |
+| **[kubeflow/mcp-server](https://github.com/kubeflow/mcp-server)** | [#827](https://github.com/kubeflow/mcp-server/pull/827) · catch aliased and from-imported dangerous calls in script safety check |
+| **[kubeflow/mcp-apache-spark-history-server](https://github.com/kubeflow/mcp-apache-spark-history-server)** | [#322](https://github.com/kubeflow/mcp-apache-spark-history-server/pull/322) · fetch fresh presigned URL and clear stale cookies on EMR re-auth |
+| **[mesa/mesa-llm](https://github.com/mesa/mesa-llm)** | [#386](https://github.com/mesa/mesa-llm/pull/386) · isolate single-agent failures during parallel stepping (#220) |
 | **[Significant-Gravitas/AutoGPT](https://github.com/Significant-Gravitas/AutoGPT)** | [#17829](https://github.com/Significant-Gravitas/AutoGPT/pull/17829) · allow Date inputs with defaults to be emptied (#17616) |
 | **[PrefectHQ/prefect](https://github.com/PrefectHQ/prefect)** | [#24172](https://github.com/PrefectHQ/prefect/pull/24172) · return held slots when global concurrency limit is disabled (#23733) |
 | **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19528](https://github.com/LibreChat-AI/LibreChat/pull/19528) · reconcile duplicate OAuth `prompt` parameter on `offline_access` (#19481) |
 | **[LibreChat-AI/LibreChat](https://github.com/LibreChat-AI/LibreChat)** | [#19302](https://github.com/LibreChat-AI/LibreChat/pull/19302) · surface attachment text-extraction fallback warnings on upload and turn delivery (#19200) |
-| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6790](https://github.com/repowise-dev/repowise/pull/6790) · recover literal ampersands in JSX text and quoted attributes (#6558) |
-| **[repowise-dev/repowise](https://github.com/repowise-dev/repowise)** | [#6789](https://github.com/repowise-dev/repowise/pull/6789) · memoize shared TypeScript project references and config parsing (#6541) |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20446](https://github.com/OpenHands/OpenHands/pull/20446) · derive canvas wire contracts from `@openhands/typescript-client` (#16952) *(draft)* |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#19912](https://github.com/OpenHands/OpenHands/pull/19912) · redact frontier model API keys in MCP error scrubber (#19874) *(approved)* |
 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | [#20167](https://github.com/OpenHands/OpenHands/pull/20167) · support OpenAI profile prefix reconciliation in chat composer (#20053) |
